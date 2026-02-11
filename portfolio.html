@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>srihari- Student Portfolio</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .portfolio-container {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            color: white;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            align-self: flex-start;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 8px solid whitesmoke;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: auto;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: #FF6B6B;
+            transform: translateY(-3px);
+        }
+        .content {
+            background: #2D2D3A;
+            padding: 4rem 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .menu-icon {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .label {
+            color: #FF6B6B;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .content h1 {
+            font-size: 4rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .bio {
+            color: #B8B8C7;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: transparent;
+            border: 2px solid #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        .btn-primary:hover {
+            background: #FF6B6B;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: #FF6B6B;
+            border: 2px solid #FF6B6B;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #FF8E53;
+            border-color: #FF8E53;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 142, 83, 0.3);
+        }
+
+        .sections {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            color: #FF6B6B;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section p {
+            color: #B8B8C7;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-item {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            color: #FF8E53;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .education-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #FF6B6B;
+            margin-bottom: 1rem;
+        }
+
+        .education-item h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .education-item .degree {
+            color: #FF6B6B;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-item .year {
+            color: #B8B8C7;
+            font-size: 0.85rem;
+        }
+        .contact-info {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #B8B8C7;
+        }
+
+        .contact-item .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 107, 107, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item a {
+            color: #FF8E53;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+.certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .certificate-img {
+            width: 100%;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .certificate-img:hover {
+            transform: scale(1.05);
+            border-color: #FF6B6B;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            display: block;
+            margin: 5% auto;
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+
+        @media (max-width: 1024px) {
+            .portfolio-container {
+                grid-template-columns: 350px 1fr;
+            }
+
+            .content {
+                padding: 3rem;
+            }
+
+            .content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                padding: 2rem;
+                min-height: auto;
+            }
+
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+
+            .content {
+                padding: 2rem;
+            }
+
+            .content h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        
+        <div class="sidebar">
+            
+            
+            <img src="myphoto.jpg" alt="Profile" class="profile-image">
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/sri-hari-183382321" target="_blank" title="LinkedIn">in</a>
+                <a href="mailto:srihari600091@gmail.com" title="Email">@</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="label">Computer Application Student</div>
+            <h1>T.V.SRIHARI</h1>
+            <p class="bio">
+                I'm a passionate computer Application student learning web development and programming. 
+                I love building things and solving problems. Currently exploring new technologies 
+                and working on improving my skills every day.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">View Resume</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+
+            <div class="sections">
+                
+                <div class="section" id="about">
+                    <h2>About Me</h2>
+                    <p>
+                        Hi! I'm a student passionate about technology and learning how to build 
+                        amazing things with code. I'm currently pursuing my degree in Computer Application 
+                        and actively learning web development, programming, and problem-solving.
+                    </p>
+                    <p>
+                        When I'm not studying or coding, I enjoy exploring new technologies, 
+                        reading tech blogs, and working on small personal projects to practice my skills.
+                    </p>
+                </div>
+
+                <div class="section" id="skills">
+                    <h2>Skills</h2>
+                    <div class="skills-list">
+                        <span class="skill-item">HTML & CSS</span>
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">Problem Solving</span>
+                        <span class="skill-item">Responsive disign</span>
+                        <span class="skill-item">C++</span>
+                    </div>
+                </div>
+
+         
+                <div class="section" id="education">
+                    <h2>Education</h2>
+                    <div class="education-item">
+                        <h3>A.M.Jain college (Madras university)</h3>
+                        <div class="degree">Bachelor of Science in Computer Application</div>
+                        <div class="year">Expected Graduation: May 2027</div>
+                    </div>
+                    <div class="education-item">
+                        <h3>Relevant Coursework</h3>
+                        <div class="year">Data Structures • Algorithms • Web Development • Programming Fundamentals</div>
+                    </div>
+                </div>
+                <div class="section" id="certificates">
+            <h2>Certificates</h2>
+            <div class="certificate-grid">
+                <img src="certificate1.jpg" class="certificate-img" alt="Certificate 1">
+                <img src="certificate2.jpg" class="certificate-img" alt="Certificate 2">
+                <img src="certificate3.jpg" class="certificate-img" alt="Certificate 3">
+                <img src="certificate4.jpg" class="certificate-img" alt="Certificate 4">
+            </div>
+        </div>
+        <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+    <script>
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImg");
+        const images = document.querySelectorAll(".certificate-img");
+        const closeBtn = document.querySelector(".close");
+
+        images.forEach(img => {
+            img.addEventListener("click", () => {
+                modal.style.display = "block";
+                modalImg.src = img.src;
+         });
+        });
+
+            closeBtn.onclick = () => modal.style.display = "none";
+
+            modal.onclick = e => {
+                if (e.target === modal) modal.style.display = "none";
+             };
+    </script>
+
+                <div class="section" id="contact">
+                    <h2>Get In Touch</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="icon">📧</div>
+                            <a href="mailto:srihari600091@gmail.com">srihari600091@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">💼</div>
+                            <a href="https://www.linkedin.com/in/sri-hari-183382321" target="_blank">linkedin.com/in/srihari</a>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">📱</div>
+                            <span>9962095081</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
